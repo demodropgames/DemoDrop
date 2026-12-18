@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DemoDrop</title>
+<meta name="claude:search" content="A website that tracks free video game demos across Steam, Xbox, PlayStation, Switch and itch.io. Visitors search and filter demos by platform, genre and length, see demos leaving soon, and sign up for a weekly list. Bold dark-blue gaming look with coral and yellow accents, like a game deals tracker or a free demo finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07060f;--card:#12101f;--card2:#1a1630;--ink:#f1efff;--mute:#9d98c2;--deep:#0c0a18;--vio:#8b5cf6;--cy:#22e3ff;--pk:#ff2bd6;--lime:#b6ff3b;--hot:var(--pk);--sun:var(--cy);--line:#2a2545}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.btn{background:linear-gradient(90deg,var(--vio),var(--pk));color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 22px #ff2bd655;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px #ff2bd699}
+.glow{background:linear-gradient(90deg,var(--cy),var(--vio),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sample{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;color:#fff;background:radial-gradient(600px 400px at 15% 10%,#8b5cf640,transparent 70%),radial-gradient(500px 380px at 90% 40%,#ff2bd633,transparent 70%),radial-gradient(500px 300px at 60% 100%,#22e3ff26,transparent 70%),var(--deep);overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 90%);pointer-events:none}
+header>*{position:relative}
+.nav{display:flex;align-items:center;gap:20px;padding:16px 20px;flex-wrap:wrap}
+.logo{font:700 26px "Chakra Petch",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--cy);text-shadow:0 0 14px #22e3ffaa}
+.nav nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:#cfcaf0;font-weight:600;padding:8px 14px;border-radius:10px;transition:background .15s,color .15s}.nav nav a:hover{background:#ffffff12;color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:40px 20px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff22;background:#ffffff0d;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#d9d5ff;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,5.4vw,60px)}
+.hero h1 em{font-style:normal}
+.hero p{color:#bdb8e3;font-size:17px;max-width:34em;margin:16px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;max-width:460px}
+.stats div{font:700 30px "Chakra Petch",sans-serif;color:#fff;background:#ffffff0a;border:1px solid #ffffff1a;border-radius:14px;padding:12px 14px}
+.stats div:nth-child(1){color:var(--cy)}.stats div:nth-child(2){color:var(--lime)}.stats div:nth-child(3){color:var(--pk)}
+.stats span{display:block;font:500 13px Inter,sans-serif;color:#a49fcb}
+.feat{position:relative;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px #ffffff1a,0 30px 80px #000a,0 0 60px #8b5cf644;transform:rotate(1deg);transition:transform .25s}
+.feat:hover{transform:rotate(0) translateY(-4px)}
+.feat::after{content:"";position:absolute;inset:0;border-radius:20px;padding:2px;background:linear-gradient(135deg,var(--cy),var(--vio),var(--pk));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.feat .art{height:240px}
+.feat .body{padding:18px 22px 22px}
+.tag{display:inline-block;background:var(--lime);color:#0c0a18;font-weight:700;font-size:12px;border-radius:6px;padding:3px 9px;text-transform:none}
+.feat h3{font-size:28px;margin:10px 0 6px}
+.feat p{margin:0 0 14px;color:#bdb8e3;font-size:15px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.nav nav{margin-left:0}}
+</style>
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs><rect x="2" y="7" width="24" height="15" rx="7" fill="url(#lg)"/><circle cx="9" cy="14.5" r="2.4" fill="#fff"/><rect x="17" y="13" width="6" height="3" rx="1.5" fill="#b6ff3b"/><path d="M14 1v6" stroke="#22e3ff" stroke-width="2.5" stroke-linecap="round"/></svg>Demo<b>Drop</b></a>
+    <nav><a href="#demos">All demos</a><a href="#leaving">Leaving soon</a><a href="#nextfest">Next Fest</a><a href="#devs">For developers</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <span class="pill"><i></i>Updated daily</span>
+      <h1>Every free game demo, <em class="glow">in one place.</em></h1>
+      <p>Find a game you love through free demos. New demos land every week, and DemoDrop rounds them up so you can try before you buy.</p>
+      <a class="btn" href="#demos">Browse demos</a>
+      <div class="stats"><div id="sCount">0<span>demos tracked</span></div><div id="sNew">0<span>genres</span></div><div id="sLeave">0<span>leaving soon</span></div></div>
+    </div>
+    <article class="feat" id="feat"></article>
+  </div>
+</header>
+
+<style>
+#demos{padding:44px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:clamp(28px,4vw,38px)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input,.tools select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;transition:border-color .15s,box-shadow .15s}
+.tools input:focus,.tools select:focus{border-color:var(--vio);box-shadow:0 0 0 3px #8b5cf633;outline:none}
+.tools input[type=search]{flex:1 1 240px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer;font-weight:600;transition:all .15s}
+.chip:hover{color:#fff;border-color:#4a4370}
+.chip[aria-pressed=true]{background:#22e3ff14;color:var(--cy);border-color:var(--cy);box-shadow:0 0 16px #22e3ff44}
+.short{display:flex;align-items:center;gap:8px;font-weight:600;min-height:44px;color:var(--mute)}
+.short input{width:20px;height:20px;accent-color:var(--pk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);border-color:var(--vio);box-shadow:0 14px 40px #0008,0 0 30px #8b5cf655}
+.card:hover .art{transform:scale(1.06)}
+.card .artbox{overflow:hidden}
+.art{display:block;width:100%;height:150px;transition:transform .35s}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-size:20px}
+.meta{font-size:14px;color:var(--mute)}
+.plats{display:flex;gap:6px;flex-wrap:wrap}
+.plat{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;background:#ffffff0f;color:#d4cff5;border:1px solid #ffffff14}
+.new{background:var(--lime);color:#0c0a18;border-color:var(--lime);box-shadow:0 0 10px #b6ff3b77}
+.card .btn{margin-top:auto;justify-content:center;padding:10px;box-shadow:none;background:#ffffff0d;border:1px solid #ffffff1f}
+.card:hover .btn{background:linear-gradient(90deg,var(--vio),var(--pk));border-color:transparent}
+.empty{padding:40px;text-align:center;color:var(--mute);grid-column:1/-1}
+</style>
+<main>
+<section id="demos" class="wrap">
+  <div class="head"><h2>Free demos right now</h2><span class="sample">Real demos from Steam, Xbox and itch.io.</span></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search demos…" aria-label="Search demos">
+    <select id="genre" aria-label="Genre"></select>
+    <select id="sort" aria-label="Sort"><option value="new">Top picks</option><option value="short">Shortest first</option><option value="az">A to Z</option></select>
+    <label class="short"><input type="checkbox" id="quick"> Under 30 min</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Platform"></div>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center;margin-top:26px"><button class="btn" id="more" hidden>Show more demos</button></div>
+</section>
+
+<style>
+#leaving{background:radial-gradient(700px 300px at 80% 0,#ff2bd640,transparent 70%),linear-gradient(180deg,#1a0820,#10061a);color:#fff;padding:52px 0;border-block:1px solid #ff2bd633}
+#leaving h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+#leaving h2 span{color:var(--pk);text-shadow:0 0 18px #ff2bd6aa}
+#leaving p{margin:0 0 22px;color:#d6b8e0}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;background:#ffffff0a;border:1px solid #ff2bd633;border-radius:16px;padding:14px 18px;transition:border-color .2s}
+.row:hover{border-color:var(--pk)}
+.row strong{font:700 19px "Chakra Petch",sans-serif}
+.bar{grid-column:1/-1;height:6px;border-radius:9px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--pk));border-radius:9px;box-shadow:0 0 10px var(--pk)}
+.days{font:700 26px "Chakra Petch",sans-serif;color:var(--pk);text-align:right;text-shadow:0 0 14px #ff2bd699}
+.days span{display:block;font:600 12px Inter,sans-serif;color:#d6b8e0;text-shadow:none}
+</style>
+<section id="leaving">
+  <div class="wrap">
+    <h2>Leaving <span>soon</span></h2>
+    <p>These demos disappear when their event ends. Play them while you can.</p>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<style>
+#nextfest{padding:52px 0}
+.nf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.nf h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.nf ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.nf li{background:linear-gradient(90deg,#22e3ff12,var(--card) 60%);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;transition:border-color .2s}
+.nf li:hover{border-color:var(--cy)}
+.nf li::before{content:"";grid-row:span 2;width:12px;height:12px;border-radius:3px;background:var(--cy);box-shadow:0 0 12px var(--cy);transform:rotate(45deg)}
+.nf li b{font:700 18px "Chakra Petch",sans-serif}
+.nf h2 span{color:var(--cy);text-shadow:0 0 18px #22e3ff88}
+@media(max-width:820px){.nf{grid-template-columns:1fr}}
+</style>
+<section id="nextfest" class="wrap">
+  <div class="nf">
+    <div>
+      <h2>Steam <span>Next Fest</span> guide</h2>
+      <p style="color:var(--mute)">Next Fest drops hundreds of demos in one week, and Steam gives you no simple list. We sort out the best ones for you, every time it runs.</p>
+      <a class="btn" href="#signup">Get the guide by email</a>
+    </div>
+    <ol>
+      <li><b>Top 25 picks</b><span style="color:var(--mute)">Hand-picked best demos, updated daily during the fest.</span></li>
+      <li><b>Hidden gems</b><span style="color:var(--mute)">Great demos with few players yet.</span></li>
+      <li><b>Quick plays</b><span style="color:var(--mute)">Demos you can finish in under 20 minutes.</span></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+#signup{padding:20px 0 8px}
+.su{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:radial-gradient(500px 260px at 0 0,#22e3ff2e,transparent 70%),radial-gradient(500px 260px at 100% 100%,#8b5cf640,transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;padding:36px}
+.su h2{font-size:clamp(28px,4vw,38px)}
+.su p{color:var(--mute)}
+.su form{display:flex;gap:10px;flex-wrap:wrap}
+.su input{flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:50px;background:var(--bg);color:var(--ink)}
+.su input:focus{border-color:var(--cy);box-shadow:0 0 0 3px #22e3ff33;outline:none}
+#msg{color:var(--lime)}
+#msg{flex-basis:100%;font-weight:600;margin:4px 0 0}
+@media(max-width:820px){.su{grid-template-columns:1fr;padding:24px}}
+</style>
+<section id="signup">
+  <div class="wrap su">
+    <div><h2>Top 10 demos, every Friday</h2><p style="margin:8px 0 0">One short email with the best new free demos. No spam.</p></div>
+    <form id="form"><input type="email" id="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" type="submit">Sign me up</button><p id="msg" role="status"></p></form>
+  </div>
+</section>
+
+<style>
+#devs{padding:52px 0}
+#devs h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .2s,border-color .2s}
+.plan:hover{transform:translateY(-4px);border-color:#4a4370}
+.plan.top{border-color:var(--pk);box-shadow:0 0 36px #ff2bd633}
+.plan.top::before{content:"Most popular";position:absolute;top:-12px;left:20px;background:var(--pk);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:3px 10px}
+.plan h3{font-size:20px}.price{font:700 38px "Chakra Petch",sans-serif;margin:8px 0}
+.plan:nth-child(1) .price{color:var(--cy)}.plan:nth-child(2) .price{color:var(--pk)}.plan:nth-child(3) .price{color:var(--lime)}
+.plan ul{margin:0;padding-left:18px;color:var(--mute)}
+</style>
+<section id="devs" class="wrap">
+  <h2>Made a game? Get your demo played.</h2>
+  <p style="max-width:40em;color:var(--mute)">Listing is always free. Want more players and wishlists? Feature your demo at the top of DemoDrop.</p>
+  <div class="plans" id="plans"></div>
+  <p class="sample" style="margin-top:12px">Starter prices to test. Raise them as visitors grow.</p>
+</section>
+</main>
+
+<style>
+footer{background:var(--deep);color:var(--mute);padding:28px 0;font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap"><span>© DemoDrop. Demo info from each game's official store page. <span id="upd"></span></span><span>Some links are affiliate links. We may earn a small cut at no extra cost to you.</span></div>
+</footer>
+
+<script src="demos.js"></script>
+<script>
+{
+const P={steam:'Steam',xbox:'Xbox',ps:'PlayStation',switch:'Switch',itch:'itch.io'};
+// Sample data: replace with real demos.
+// days = days since demo came out; mins = rough play time; leaves = days until it's removed (or null)
+// img = the game's real thumbnail. For Steam games use: 'https://cdn.cloudflare.steamstatic.com/steam/apps/APP_ID/header.jpg'
+//   (APP_ID is the number in the game's Steam store link). Newer games use 'https://shared.steamstatic.com/store_item_assets/steam/apps/APP_ID/header.jpg'.
+//   If a picture can't load, a drawn placeholder is shown.
+// Thumbnails saved with the site (in the thumbs folder). Others load from Steam.
+// The demo list lives in demos.js, which scripts/update.py rebuilds every day.
+const D=(window.DEMOS||[]).map((x,i)=>({p:['steam'],days:null,leaves:null,c:[['#1b1050','#22e3ff'],['#2a0b45','#ff2bd6'],['#0a2a3a','#b6ff3b']][i%3],s:['planet','bolt','grid','wave'][i%4],...x}));
+const FEAT={t:window.DEMOS_FEATURED||(D[0]&&D[0].t),note:'Featured demo'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const shape={
+ planet:c=>`<circle cx="200" cy="80" r="42" fill="${c}"/><ellipse cx="200" cy="80" rx="70" ry="12" fill="none" stroke="${c}" stroke-width="5"/>`,
+ tower:c=>`<rect x="170" y="40" width="26" height="80" fill="${c}"/><rect x="200" y="62" width="30" height="58" fill="${c}" opacity=".7"/>`,
+ road:c=>`<path d="M140 150 L190 30 L210 30 L260 150Z" fill="${c}" opacity=".85"/><path d="M200 40v100" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/>`,
+ light:c=>`<rect x="190" y="50" width="20" height="80" fill="#fff" opacity=".9"/><path d="M200 50 L320 20 L320 80Z" fill="${c}" opacity=".6"/>`,
+ pot:c=>`<path d="M160 70h80l-8 50h-64z" fill="${c}"/><path d="M180 60q6-20 0-30M200 60q6-20 0-30M220 60q6-20 0-30" stroke="#fff" stroke-width="3" fill="none"/>`,
+ ball:c=>`<circle cx="200" cy="75" r="36" fill="${c}"/><path d="M200 50l14 10-5 16h-18l-5-16z" fill="#141a3d"/>`,
+ grid:c=>[0,1,2].map(i=>[0,1,2].map(j=>`<rect x="${158+i*30}" y="${34+j*30}" width="24" height="24" rx="5" fill="${c}" opacity="${(i+j)%2?.5:1}"/>`).join('')).join(''),
+ wave:c=>`<path d="M0 110 Q50 80 100 110 T200 110 T300 110 T400 110 V150H0Z" fill="${c}"/><path d="M175 95h50l-8 14h-34z" fill="#fff"/>`,
+ pond:c=>`<ellipse cx="200" cy="110" rx="110" ry="22" fill="${c}" opacity=".6"/><circle cx="200" cy="80" r="24" fill="${c}"/><circle cx="190" cy="68" r="5" fill="#fff"/><circle cx="210" cy="68" r="5" fill="#fff"/>`,
+ bolt:c=>`<path d="M215 25 L175 85 H200 L185 130 L230 65 H205Z" fill="${c}"/>`
+};
+const art=(x,h)=>`<div style="position:relative">${svgArt(x,h)}${x.img?`<img class="art" style="position:absolute;inset:0;height:${h}px;object-fit:cover" src="${esc((window.TH&&window.TH[x.img])||x.img)}" alt="${esc(x.t)}" loading="lazy" onerror="this.remove()">`:''}</div>`;
+const svgArt=(x,h)=>`<svg class="art" style="height:${h}px" viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(x.t)} art"><rect width="400" height="150" fill="${x.c[0]}"/><circle cx="60" cy="20" r="2" fill="#fff" opacity=".5"/><circle cx="340" cy="40" r="2" fill="#fff" opacity=".5"/><circle cx="300" cy="120" r="1.5" fill="#fff" opacity=".4"/>${shape[x.s](x.c[1])}</svg>`;
+const plats=x=>x.p.map(k=>`<span class="plat">${P[k]}</span>`).join('');
+
+if(window.DEMOS_UPDATED)$('upd').textContent='Updated '+window.DEMOS_UPDATED+'.';
+// Featured (sponsored) slot
+const f=D.find(x=>x.t===FEAT.t)||D[0];
+$('feat').innerHTML=`${art(f,230)}<div class="body"><span class="tag">${FEAT.note}</span><h3>${esc(f.t)}</h3><p>${esc(f.d)}</p><div class="plats" style="margin-bottom:14px">${plats(f)}</div><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener">Play the free demo</a></div>`;
+
+// Stats
+$('sCount').firstChild.nodeValue=D.length;
+$('sNew').firstChild.nodeValue=new Set(D.map(x=>x.g)).size;
+$('sLeave').firstChild.nodeValue=D.filter(x=>x.leaves).length;
+
+// Filters
+let plat='all',shown=24;
+$('chips').innerHTML=[['all','All platforms'],...Object.entries(P)].map(([k,v])=>`<button class="chip" data-p="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
+$('genre').innerHTML='<option value="">All genres</option>'+[...new Set(D.map(x=>x.g))].sort().map(g=>`<option>${g}</option>`).join('');
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),g=$('genre').value,quick=$('quick').checked,s=$('sort').value;
+  let L=D.filter(x=>(plat==='all'||x.p.includes(plat))&&(!g||x.g===g)&&(!quick||x.mins<30)&&(!q||(x.t+' '+x.d+' '+x.g).toLowerCase().includes(q)));
+  L.sort(s==='new'?()=>0:s==='short'?(a,b)=>(a.mins||999)-(b.mins||999):(a,b)=>a.t.localeCompare(b.t));
+  if(s==='new'){const by={};L.forEach(x=>(by[x.p[0]]??=[]).push(x));const q=Object.values(by);L=[];for(let i=0;q.some(a=>a[i]);i++)q.forEach(a=>a[i]&&L.push(a[i]));}
+  const total=L.length;L=L.slice(0,shown);
+  $('more').hidden=total<=shown;$('more').textContent='Show more demos ('+(total-shown)+' left)';
+  $('grid').innerHTML=L.length?L.map(x=>`<article class="card"><div class="artbox">${art(x,150)}</div><div class="b"><div class="plats">${x.hot?'<span class="plat new">Trending</span>':''}${plats(x)}</div><h3>${esc(x.t)}</h3><div class="meta">${esc(x.g)}${x.tags?' · '+x.tags.filter(t=>t!==x.g).slice(0,2).map(esc).join(', '):''} · ${x.mins?(x.mins>=60?'about '+x.mins/60+' hours':'about '+x.mins+' min'):'length varies'}</div><p style="margin:0;font-size:15px">${esc(x.d)}</p><a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.btn||'Get demo on Steam')}</a></div></article>`).join(''):`<p class="empty">${plat!=='all'&&plat!=='steam'?P[plat]+' demos are coming soon.':'No demos match. Try another filter.'}</p>`;
+}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;plat=b.dataset.p;shown=24;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+['q','genre','quick','sort'].forEach(id=>$(id).addEventListener('input',()=>{shown=24;draw()}));
+$('more').addEventListener('click',()=>{shown+=24;draw()});
+draw();
+
+// Leaving soon
+const LV=D.filter(x=>x.leaves);
+$('rows').innerHTML=LV.length?LV.sort((a,b)=>a.leaves-b.leaves).map(x=>`<div class="row"><div><strong>${esc(x.t)}</strong><div style="font-size:14px;opacity:.85">${x.p.map(k=>P[k]).join(', ')}</div></div><div class="days">${x.leaves}<span>${x.leaves===1?'day left':'days left'}</span></div><div class="bar"><i style="width:${Math.max(8,100-x.leaves*9)}%"></i></div></div>`).join(''):'<div class="row"><div><strong>Nothing leaving this week</strong><div style="font-size:14px;opacity:.85">This fills up during events like Steam Next Fest, when demos are only around for a few days.</div></div></div>';
+
+// Developer plans
+$('plans').innerHTML=[
+ {n:'Free listing',p:'$0',f:['Your demo in the main list','Shows on every platform filter'],top:0},
+ {n:'Featured week',p:'$25',f:['Top spot on the homepage for 7 days','"Featured" badge'],top:1},
+ {n:'Newsletter spot',p:'$40',f:['Your demo first in the Friday email','Shared on our Discord'],top:0}
+].map(x=>`<div class="plan${x.top?' top':''}"><h3>${x.n}</h3><div class="price">${x.p}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+
+// Newsletter (preview only: not connected to an email service yet)
+$('form').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent='Thanks! (Preview only: sign-ups get saved once an email service is connected.)';$('form').reset()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+ "featured": "Octopath Traveler 0",
+ "picks": [
+  {
+   "t": "Octopath Traveler 0",
+   "id": 3014320,
+   "g": "RPG",
+   "d": "A 3-hour trial of this HD-2D role-playing game. Your save and character carry over to the full game.",
+   "mins": 180
+  },
+  {
+   "t": "Octopath Traveler II",
+   "id": 1971650,
+   "g": "RPG",
+   "d": "Three hours of a turn-based adventure with eight heroes. Your progress carries into the full game.",
+   "mins": 180
+  },
+  {
+   "t": "Factorio",
+   "id": 427520,
+   "g": "Building",
+   "d": "Mine, build and automate a giant factory, then defend it. The demo teaches you the basics."
+  },
+  {
+   "t": "Haste",
+   "id": 1796470,
+   "g": "Action",
+   "d": "Super-fast downhill runs where you chain boosts together. A quick demo you can replay.",
+   "mins": 10
+  },
+  {
+   "t": "Sonic Racing: CrossWorlds",
+   "id": 3601140,
+   "g": "Racing",
+   "d": "Combat kart racing with Sonic and friends. One of the most played demos of 2025."
+  },
+  {
+   "t": "DELTARUNE",
+   "id": 1671210,
+   "g": "RPG",
+   "d": "A story-rich pixel art RPG from the creator of Undertale."
+  },
+  {
+   "t": "BALL x PIT",
+   "id": 3651790,
+   "g": "Roguelike",
+   "d": "An action roguelike full of bullet-hell chaos."
+  },
+  {
+   "t": "9 Kings",
+   "id": 3122250,
+   "g": "Strategy",
+   "d": "Build your kingdom with cards and battle rival kings in a roguelike strategy game."
+  },
+  {
+   "t": "Town to City",
+   "id": 3653800,
+   "g": "Building",
+   "d": "A cozy city builder: grow a little town into a busy city."
+  },
+  {
+   "t": "Is This Seat Taken?",
+   "id": 3035120,
+   "g": "Puzzle",
+   "d": "A relaxing puzzle game about seating picky passengers where they want to be."
+  },
+  {
+   "t": "The Spell Brigade",
+   "id": 2904000,
+   "g": "Roguelike",
+   "d": "Team up with friends and blast enemies with magic in a co-op bullet-hell roguelike."
+  },
+  {
+   "t": "He is Coming",
+   "id": 2824490,
+   "g": "Roguelike",
+   "d": "A roguelike RPG where every fight plays like a puzzle."
+  },
+  {
+   "t": "PowerWash Simulator 2",
+   "id": 2968420,
+   "g": "Simulation",
+   "d": "Relax and blast dirt off everything with a pressure washer."
+  },
+  {
+   "t": "Euro Truck Simulator 2",
+   "id": 227300,
+   "g": "Simulation",
+   "d": "Drive big trucks and deliver cargo across Europe."
+  },
+  {
+   "t": "Bopl Battle",
+   "id": 1686940,
+   "g": "Action",
+   "d": "Silly 2D battles for up to 4 players on one screen."
+  }
+ ]
+}
