@@ -199,7 +199,7 @@ header>*{position:relative}
   <h2>Made a game? Get your demo played.</h2>
   <p style="max-width:40em;color:var(--mute)">Listing is always free. Want more players and wishlists? Feature your demo at the top of DemoDrop.</p>
   <div class="plans" id="plans"></div>
-  <p class="sample" style="margin-top:12px">Starter prices to test. Raise them as visitors grow.</p>
+  <p class="sample" style="margin-top:12px">Launch special: new developers get their first featured week free.</p>
 </section>
 </main>
 
@@ -277,8 +277,8 @@ $('rows').innerHTML=LV.length?LV.sort((a,b)=>a.leaves-b.leaves).map(x=>`<div cla
 // Developer plans
 $('plans').innerHTML=[
  {n:'Free listing',p:'$0',f:['Your demo in the main list','Shows on every platform filter'],top:0},
- {n:'Featured week',p:'$25',f:['Top spot on the homepage for 7 days','"Featured" badge'],top:1},
- {n:'Newsletter spot',p:'$40',f:['Your demo first in the Friday email','Shared on our Discord'],top:0}
+ {n:'Featured week',p:'$25',f:['Top spot on the homepage for 7 days','"Featured" badge','Launch special: your first week is free'],top:1},
+ 
 ].map(x=>`<div class="plan${x.top?' top':''}"><h3>${x.n}</h3><div class="price">${x.p}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
 
 // Newsletter (preview only: not connected to an email service yet)
