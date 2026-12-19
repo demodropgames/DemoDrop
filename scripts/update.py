@@ -27,7 +27,7 @@ XBOX_SEARCHES = ["demo", "demos", "free demo", "game demo", "demo version", "tri
 TRENDING = 12            # how many Steam demos get the "Trending" badge
 MIN_DEMOS = int(os.environ.get("MIN_DEMOS", 50))  # if fewer are found, something broke: leave the site alone
 # Words that keep a game off the site (adult or political content). Horror is allowed.
-BLOCK_WORDS = r"romance|dating|lewd|nsfw|18\+|adult|sexy|erotic|waifu|girlfriend|boyfriend|\blove\b|seduc|kiss|harem|fetish|nude|lust|yandere|succubus|bdsm|onlyfans|naughty|spicy|beautiful women|five hearts|politic|parliament|desktop companion|gore|massacre"
+BLOCK_WORDS = r"romance|dating|lewd|nsfw|18\+|adult|sexy|erotic|waifu|girlfriend|boyfriend|\blove\b|seduc|kiss|harem|fetish|nude|lust|yandere|succubus|bdsm|onlyfans|naughty|spicy|beautiful women|five hearts|politic|socialis|communis|fascis|election|propaganda|parliament|desktop companion|gore|massacre"
 HORROR_WORDS = r"horror|scary|spooky|creepy|haunt|terror|nightmare|scream|zombie|dread|jumpscare"
 # ----------------------------------------------
 
