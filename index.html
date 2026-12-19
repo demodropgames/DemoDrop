@@ -276,7 +276,7 @@ $('rows').innerHTML=LV.length?LV.sort((a,b)=>a.leaves-b.leaves).map(x=>`<div cla
 
 // Developer plans
 $('plans').innerHTML=[
- {n:'Free listing',p:'$0',f:['Your demo in the main list','Shows on every platform filter','Want your demo listed? Email demodropsite@gmail.com with your game name and demo link'],top:0,buy:'mailto:demodropsite@gmail.com?subject=List%20my%20demo%20on%20DemoDrop',b:'Email demodropsite@gmail.com'},
+ {n:'Free listing',p:'$0',f:['Your demo in the main list','Shows on every platform filter','Want your demo listed? Email demodropsite@gmail.com with your game name and demo link'],top:0,buy:'https://mail.google.com/mail/?view=cm&fs=1&to=demodropsite@gmail.com&su=List%20my%20demo%20on%20DemoDrop&body=Game%20name%3A%20%0ADemo%20link%3A%20',b:'Email demodropsite@gmail.com'},
  {n:'Featured week',p:'$25',f:['Top spot on the homepage for 7 days','"Featured" badge','Launch special: your first week is free'],top:1,buy:'https://buy.stripe.com/aFa4gA4Df2r7cPr5nXdMI00'},
  
 ].map(x=>`<div class="plan${x.top?' top':''}"><h3>${x.n}</h3><div class="price">${x.p}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul>${x.buy?`<a class="btn" style="margin-top:16px" href="${x.buy}" target="_blank" rel="noopener">${x.b||'Buy featured week'}</a>`:''}</div>`).join('');
