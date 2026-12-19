@@ -279,7 +279,7 @@ def main():
     kept = removed = 0
     old_ones = []
     for d in previous:
-        if str(d["id"]) in seen or d.get("pick"): continue
+        if str(d["id"]) in seen or d.get("pick") or blocked(d.get("t", "")): continue
         seen.add(str(d["id"]))
         if not os.path.exists(os.path.join(ROOT, d["img"])): continue
         if still_works(d):
