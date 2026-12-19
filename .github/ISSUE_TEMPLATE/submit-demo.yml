@@ -1,0 +1,15 @@
+name: List my demo (free)
+description: Add your game's free demo to DemoDrop. It's checked and listed automatically.
+title: "[Demo] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the link to your game on **Steam** or **itch.io**. If it has a free demo and is OK for all ages, it goes on [DemoDrop](https://demodropgames.com) in about a minute, and you'll get a reply here.
+  - type: input
+    id: link
+    attributes:
+      label: Link to your game
+      placeholder: https://store.steampowered.com/app/123456/ or https://you.itch.io/your-game
+    validations:
+      required: true
