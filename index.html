@@ -277,9 +277,9 @@ $('rows').innerHTML=LV.length?LV.sort((a,b)=>a.leaves-b.leaves).map(x=>`<div cla
 // Developer plans
 $('plans').innerHTML=[
  {n:'Free listing',p:'$0',f:['Your demo in the main list','Shows on every platform filter'],top:0},
- {n:'Featured week',p:'$25',f:['Top spot on the homepage for 7 days','"Featured" badge','Launch special: your first week is free'],top:1},
+ {n:'Featured week',p:'$25',f:['Top spot on the homepage for 7 days','"Featured" badge','Launch special: your first week is free'],top:1,buy:'https://buy.stripe.com/aFa4gA4Df2r7cPr5nXdMI00'},
  
-].map(x=>`<div class="plan${x.top?' top':''}"><h3>${x.n}</h3><div class="price">${x.p}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+].map(x=>`<div class="plan${x.top?' top':''}"><h3>${x.n}</h3><div class="price">${x.p}</div><ul>${x.f.map(i=>`<li>${i}</li>`).join('')}</ul>${x.buy?`<a class="btn" style="margin-top:16px" href="${x.buy}" target="_blank" rel="noopener">Buy featured week</a>`:''}</div>`).join('');
 
 // Newsletter (preview only: not connected to an email service yet)
 $('form').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent='Thanks! (Preview only: sign-ups get saved once an email service is connected.)';$('form').reset()});
